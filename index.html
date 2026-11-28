@@ -1442,6 +1442,8 @@
                             const targetCol = colIndices[idx] !== undefined ? colIndices[idx] : idx;
                             if (!cell) {
                                 rowArr[targetCol] = '';
+                            } else if (cell.f !== undefined && cell.f !== null && String(cell.f).includes('%')) {
+                                rowArr[targetCol] = cell.f;
                             } else if (cell.v !== undefined && cell.v !== null) {
                                 rowArr[targetCol] = cell.v;
                             } else {
@@ -1459,7 +1461,7 @@
                 };
 
                 const encodedSheet = encodeURIComponent(sheetName);
-                script.src = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?sheet=${encodedSheet}&headers=0&tqx=responseHandler:${callbackName}&t=${Date.now()}`;
+                script.src = `https://docs.google.com/spreadsheets/d/${spreadsheetId}/gviz/tq?sheet=${encodedSheet}&range=A1:AZ500&headers=0&tqx=responseHandler:${callbackName}&t=${Date.now()}`;
                 document.body.appendChild(script);
             });
         }
@@ -1696,7 +1698,14 @@
             const idxCursesTrx = XLSX.utils.decode_col('AL'); // Columna AL (37)
             const idxTasa = XLSX.utils.decode_col('AM'); // Columna AM (38)
 
-            const startIdx = GoogleSheetConfig.startRowAvSav - 1;
+            let startIdx = GoogleSheetConfig.startRowAvSav - 1;
+            if (matrix.length < GoogleSheetConfig.startRowAvSav) {
+                const foundIdx = matrix.findIndex(r => Array.isArray(r) && r.some(c => {
+                    const u = String(c ?? '').trim().toUpperCase();
+                    return NORMALIZED_SUCURSAL_TO_ZONA.has(normalizeText(u)) || ZONA_AND_TOTAL_SET.has(u);
+                }));
+                startIdx = foundIdx !== -1 ? foundIdx : 0;
+            }
             const items = [];
 
             for (let r = startIdx; r < matrix.length; r++) {
@@ -1775,7 +1784,14 @@
             const idxAceptacion = findByHeader(['% aceptacion', 'aceptacion %', 'aceptacion'], 9);
             const idxEfectividad = findByHeader(['% efectividad', 'efectividad %', 'efectividad'], 10);
 
-            const startIdx = GoogleSheetConfig.startRowTarjetas - 1;
+            let startIdx = GoogleSheetConfig.startRowTarjetas - 1;
+            if (matrix.length < GoogleSheetConfig.startRowTarjetas) {
+                const foundIdx = matrix.findIndex(r => Array.isArray(r) && r.some(c => {
+                    const u = String(c ?? '').trim().toUpperCase();
+                    return NORMALIZED_SUCURSAL_TO_ZONA.has(normalizeText(u)) || ZONA_AND_TOTAL_SET.has(u);
+                }));
+                startIdx = foundIdx !== -1 ? foundIdx : 0;
+            }
             const items = [];
 
             for (let r = startIdx; r < matrix.length; r++) {
