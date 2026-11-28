@@ -1188,9 +1188,9 @@
         function formatCLP(value) {
             const num = Number(value) || 0;
             return `$${new Intl.NumberFormat('es-CL', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            }).format(num)}`;
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(Math.round(num))}`;
         }
 
         function formatInt(value) {
@@ -2380,7 +2380,7 @@
                 const ofertasTR = explicit ? explicit.ofertasTR : fromBranches.reduce((s, b) => s + b.ofertasTR, 0);
                 const ofAceptadas = explicit ? explicit.ofAceptadas : fromBranches.reduce((s, b) => s + b.ofAceptadas, 0);
 
-                // Formato unificado con Detalle CAPTAS Sucursal: (TR Salón / Meta) * 100[cite: 3]
+                // Formato unificado con Detalle CAPTAS Sucursal: (TR Salón / Meta) * 100
                 const cumpl = meta > 0
                     ? (trSalon / meta) * 100
                     : (fromBranches.length ? fromBranches.reduce((s, b) => s + b.cumpl, 0) / fromBranches.length : 0);
@@ -3260,4 +3260,3 @@
     </script>
 </body>
 </html>
-```[cite: 2, 3]
