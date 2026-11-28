@@ -205,7 +205,7 @@
     <!-- CONTENIDO PRINCIPAL DEL DASHBOARD -->
     <div id="dashboard-wrapper" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-6 space-y-4">
 
-        <!-- BARRA DE PESTAÑAS DE NAVEGACIÓN (ORDEN SOLICITADO) -->
+        <!-- BARRA DE PESTAÑAS DE NAVEGACIÓN -->
         <nav aria-label="Pestañas del reporte" class="flex flex-wrap items-center gap-2 border-b-2 border-slate-200 dark:border-slate-800 pb-2">
             <button type="button" id="tab-btn-av-sav" data-tab="av-sav" class="tab-switch-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-t-lg text-xs sm:text-sm font-bold bg-[#0b2545] text-white shadow-sm transition-all">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -234,7 +234,6 @@
              ========================================================================= -->
         <main id="tab-panel-av-sav" class="space-y-4 bg-[#f4f6f9] dark:bg-slate-950">
 
-            <!-- ENCABEZADO EJECUTIVO (SOLO AFECTADO POR ZONA) -->
             <section class="rounded-xl bg-[#0b2545] text-white p-5 sm:p-6 shadow-md border border-[#133863]">
                 <div class="flex flex-col gap-5">
                     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
@@ -261,7 +260,6 @@
                         </div>
                     </div>
 
-                    <!-- 6 Cuadros horizontales de métricas -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
                         <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
                             <span class="text-xs font-medium text-blue-100">AV/SAV Salón</span>
@@ -296,7 +294,6 @@
                 </div>
             </section>
 
-            <!-- FILTRO SOLO POR ZONA -->
             <section class="bg-white dark:bg-slate-900 rounded-lg p-3.5 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                     <div>
@@ -318,9 +315,7 @@
                 </div>
             </section>
 
-            <!-- 4 TARJETAS KPI AV/SAV (AFECTADAS SOLO POR FILTRO ZONA) -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
-                <!-- KPI 1: SUCURSAL MAYOR VENTA -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-emerald-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
@@ -332,7 +327,6 @@
                     <p id="av-kpi1-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Actual Salón: $ 0 | Cumpl: 0.0%</p>
                 </article>
 
-                <!-- KPI 2: SUCURSAL CON MEJOR CUMPLIMIENTO -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-blue-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-400">
@@ -344,7 +338,6 @@
                     <p id="av-kpi2-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Cumpl: 0.0% | Actual: $ 0</p>
                 </article>
 
-                <!-- KPI 3: SUCURSAL CON MAS VISITAS -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-amber-500 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">
@@ -356,7 +349,6 @@
                     <p id="av-kpi3-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Visitas: 0 | % Tasa: 0.0%</p>
                 </article>
 
-                <!-- KPI 4: SUCURSAL CON MEJOR %TASA -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-indigo-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
@@ -369,7 +361,6 @@
                 </article>
             </section>
 
-            <!-- TABLA POR ZONA: Detalle AV/SAV Zonas (NO AFECTADA POR NINGÚN FILTRO) -->
             <section id="section-av-zonas" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
@@ -406,7 +397,6 @@
                 </div>
             </section>
 
-            <!-- TABLA POR SUCURSAL: Detalle AV/SAV Sucursal (SOLO AFECTADA POR FILTRO DE ZONA) -->
             <section id="section-av-sucursal" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <h2 class="text-sm sm:text-base font-bold text-[#0b2545] dark:text-white">
@@ -438,7 +428,6 @@
                 </div>
             </section>
 
-            <!-- TOP 5 AV/SAV -->
             <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border-2 border-slate-300 dark:border-slate-700 shadow-sm">
                     <h2 class="text-xs sm:text-sm font-bold text-[#0b2545] dark:text-white mb-2">
@@ -461,7 +450,6 @@
              ========================================================================= -->
         <main id="tab-panel-captacion" class="hidden space-y-4 bg-[#f4f6f9] dark:bg-slate-950">
 
-            <!-- ENCABEZADO EJECUTIVO (SOLO AFECTADO POR ZONA) -->
             <section class="rounded-xl bg-[#0b2545] text-white p-5 sm:p-6 shadow-md border border-[#133863]">
                 <div class="flex flex-col gap-5">
                     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
@@ -488,7 +476,6 @@
                         </div>
                     </div>
 
-                    <!-- 6 Cuadros horizontales de métricas -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
                         <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
                             <span class="text-xs font-medium text-blue-100">Tarjetas Salón</span>
@@ -523,7 +510,6 @@
                 </div>
             </section>
 
-            <!-- FILTRO SOLO POR ZONA -->
             <section class="bg-white dark:bg-slate-900 rounded-lg p-3.5 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                     <div>
@@ -545,9 +531,7 @@
                 </div>
             </section>
 
-            <!-- 4 TARJETAS KPI CAPTACIÓN (AFECTADAS SOLO POR FILTRO ZONA) -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
-                <!-- KPI 1: SUCURSAL CON MAYOR CAPTA -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-emerald-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
@@ -559,7 +543,6 @@
                     <p id="cap-kpi1-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">TR Salón: 0 | Cumpl: 0.0%</p>
                 </article>
 
-                <!-- KPI 2: SUCURSAL CON MEJOR CUMPLIMIENTO -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-blue-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-400">
@@ -571,7 +554,6 @@
                     <p id="cap-kpi2-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Cumpl: 0.0% | TR Salón: 0</p>
                 </article>
 
-                <!-- KPI 3: SUCURSAL CON MAS VISITAS -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-amber-500 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-amber-400">
@@ -583,7 +565,6 @@
                     <p id="cap-kpi3-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Ofertas TR: 0 | % Acept: 0.0%</p>
                 </article>
 
-                <!-- KPI 4: SUCURSAL CON MEJOR %ACEPTACIÓN -->
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-indigo-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
                         <span class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
@@ -596,7 +577,6 @@
                 </article>
             </section>
 
-            <!-- TABLA POR ZONA: Detalle CAPTAS Zonas (NO AFECTADA POR NINGÚN FILTRO) -->
             <section id="section-cap-zonas" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
@@ -634,7 +614,6 @@
                 </div>
             </section>
 
-            <!-- TABLA POR SUCURSAL: Detalle CAPTAS Sucursal (SOLO AFECTADA POR FILTRO DE ZONA) -->
             <section id="section-cap-sucursal" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <h2 class="text-sm sm:text-base font-bold text-[#0b2545] dark:text-white">
@@ -667,7 +646,6 @@
                 </div>
             </section>
 
-            <!-- TOP 5 CAPTACIÓN -->
             <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border-2 border-slate-300 dark:border-slate-700 shadow-sm">
                     <h2 class="text-xs sm:text-sm font-bold text-[#0b2545] dark:text-white mb-2">
@@ -690,7 +668,6 @@
              ========================================================================= -->
         <main id="dashboard-main-container" class="hidden space-y-4 bg-[#f4f6f9] dark:bg-slate-950">
 
-            <!-- 1. BANNER AZUL MARINO SUPERIOR ESTILO REPORTE EJECUTIVO -->
             <section class="rounded-xl bg-[#0b2545] text-white p-5 sm:p-6 shadow-md border border-[#133863]">
                 <div class="flex flex-col gap-5">
                     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
@@ -721,7 +698,6 @@
                         </div>
                     </div>
 
-                    <!-- 6 Cuadros horizontales de métricas ordenados -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
                         <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
                             <span class="text-xs font-medium text-blue-100">Total TR Activadas</span>
@@ -758,7 +734,6 @@
                 </div>
             </section>
 
-            <!-- 2. FILTROS INTERACTIVOS -->
             <section class="bg-white dark:bg-slate-900 rounded-lg p-3.5 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
                 <div id="filters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
                     <div>
@@ -810,7 +785,6 @@
                 </div>
             </section>
 
-            <!-- 3. 4 TARJETAS KPI CON BORDE SUPERIOR DE COLOR -->
             <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-emerald-600 shadow-sm flex flex-col justify-between min-w-0">
                     <div>
@@ -877,7 +851,6 @@
                 </article>
             </section>
 
-            <!-- 3B. RESUMEN POR SUPERVISOR -->
             <section id="section-detalle-supervisores" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <div class="flex items-center gap-2 flex-wrap">
@@ -941,7 +914,6 @@
                 </div>
             </section>
 
-            <!-- 4. DETALLE AVI/ASESORES -->
             <section id="section-detalle-avi" class="space-y-2">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                     <h2 class="text-sm sm:text-base font-bold text-[#0b2545] dark:text-white">
@@ -1014,7 +986,6 @@
                 </div>
             </section>
 
-            <!-- 5. DOS CUADROS TOP 5 INFERIORES -->
             <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border-2 border-slate-300 dark:border-slate-700 shadow-sm">
                     <h2 class="text-xs sm:text-sm font-bold text-[#0b2545] dark:text-white mb-2">
@@ -1143,21 +1114,18 @@
            ESTADO GLOBAL DE LA APLICACIÓN
            ========================================================================= */
         const AppState = {
-            activeTab: 'av-sav', // 'av-sav' | 'captacion' | 'supervisor'
+            activeTab: 'av-sav',
             hasAnyData: false,
             fileName: '',
             lastLocalBuffer: null,
             lastLocalFileName: '',
 
-            // Datos Pestaña 1: AV/SAV ("Av Sav" desde fila 14)
             avSavRows: [],
             avZonaFilter: 'ALL',
 
-            // Datos Pestaña 2: Captación ("Tarjetas" desde fila 15)
             captacionRows: [],
             capZonaFilter: 'ALL',
 
-            // Datos Pestaña 3: Vendedores / Supervisor ("Vendedores Salón")
             records: [],
             sucursalTotals: new Map(),
             zonaTotals: new Map(),
@@ -1254,14 +1222,16 @@
             if (val === null || val === undefined || val === '') return 0;
             if (typeof val === 'number') {
                 if (!Number.isFinite(val)) return 0;
-                return (Math.abs(val) > 0 && Math.abs(val) <= 1) ? val * 100 : val;
+                // En hojas de cálculo, un decimal entre 0 y 1 (excluyendo 0 y 1 exactos si es entero, o 0.008 -> 0.8%) representa porcentaje
+                if (val !== 0 && Math.abs(val) < 1) return val * 100;
+                return val;
             }
             const rawStr = String(val).trim();
             if (!rawStr) return 0;
             const hasPercent = rawStr.includes('%');
-            let parsed = parseNumberFlexible(rawStr);
-            if (!hasPercent && Math.abs(parsed) > 0 && Math.abs(parsed) <= 1) {
-                parsed = parsed * 100;
+            const parsed = parseNumberFlexible(rawStr);
+            if (!hasPercent && parsed !== 0 && Math.abs(parsed) < 1) {
+                return parsed * 100;
             }
             return Number.isFinite(parsed) ? parsed : 0;
         }
@@ -1365,11 +1335,8 @@
             const activeClasses = ['bg-[#0b2545]', 'text-white', 'shadow-sm'];
             const inactiveClasses = ['bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'hover:bg-slate-100', 'dark:hover:bg-slate-800', 'border', 'border-slate-200', 'dark:border-slate-700'];
 
-            const allPanels = [panelAv, panelCap, panelSup];
-            const allBtns = [btnAv, btnCap, btnSup];
-
-            allPanels.forEach(p => p && p.classList.add('hidden'));
-            allBtns.forEach(b => {
+            [panelAv, panelCap, panelSup].forEach(p => p && p.classList.add('hidden'));
+            [btnAv, btnCap, btnSup].forEach(b => {
                 if (!b) return;
                 b.classList.remove(...activeClasses);
                 b.classList.add(...inactiveClasses);
@@ -1468,7 +1435,7 @@
             const id = GoogleSheetConfig.spreadsheetId;
             const cacheBuster = Date.now();
 
-            // 1. Intentar descargar el XLSX completo (contiene todas las pestañas: "Av Sav", "Tarjetas", "Vendedores Salón")
+            // 1. Intentar descargar el XLSX completo (conserva fórmulas evaluadas, formatos y columnas exactas)
             try {
                 const urlXlsx = `https://docs.google.com/spreadsheets/d/${id}/export?format=xlsx&t=${cacheBuster}&r=${Math.random().toString(36).slice(2)}`;
                 const resp = await fetch(urlXlsx, { method: 'GET', cache: 'no-store' });
@@ -1662,7 +1629,7 @@
         }
 
         /* =========================================================================
-           PARSER 1: HOJA "Av Sav" DESDE FILA 14
+           PARSER 1: HOJA "Av Sav" DESDE FILA 14 (CON DETECCIÓN ROBUSTA DE COLUMNAS)
            ========================================================================= */
         function parseAvSavSheet(worksheet) {
             if (!worksheet) return [];
@@ -1670,34 +1637,39 @@
             if (!matrix || matrix.length < 14) return [];
 
             let headerRow = null;
-            for (let r = Math.max(0, GoogleSheetConfig.startRowAvSav - 4); r <= Math.min(matrix.length - 1, GoogleSheetConfig.startRowAvSav + 1); r++) {
+            for (let r = Math.max(0, GoogleSheetConfig.startRowAvSav - 6); r <= Math.min(matrix.length - 1, GoogleSheetConfig.startRowAvSav); r++) {
                 const rowNorm = (matrix[r] || []).map(c => normalizeText(c));
-                if (rowNorm.some(c => c.includes('sucursal') || c.includes('actual salon') || c.includes('visitas'))) {
+                if (rowNorm.some(c => c.includes('sucursal') || c.includes('visitas') || c.includes('tasa') || c.includes('curses'))) {
                     headerRow = rowNorm;
                     break;
                 }
             }
 
-            const findByHeader = (tokens, fallbackIdx) => {
+            const findExactOrIncludes = (tokens, fallbackIdx) => {
                 if (headerRow) {
                     for (const t of tokens) {
-                        const idx = headerRow.findIndex(h => h === t || h.includes(t));
-                        if (idx !== -1) return idx;
+                        const exactIdx = headerRow.findIndex(h => h === t);
+                        if (exactIdx !== -1) return exactIdx;
+                    }
+                    for (const t of tokens) {
+                        const incIdx = headerRow.findIndex(h => h.includes(t));
+                        if (incIdx !== -1) return incIdx;
                     }
                 }
                 return fallbackIdx;
             };
 
-            const idxSucursal = findByHeader(['sucursal'], 3);
-            const idxActualSalon = findByHeader(['actual salon', 'av/sav salon'], 20);
-            const idxMetaSalon = findByHeader(['meta salon'], 21);
-            const idxCumpl = findByHeader(['cumpl.', 'cumpl', 'cumplimiento'], 22);
-            const idxVisitas = XLSX.utils.decode_col('AK'); // Columna AK (36)
-            const idxCursesTrx = XLSX.utils.decode_col('AL'); // Columna AL (37)
-            const idxTasa = XLSX.utils.decode_col('AM'); // Columna AM (38)
+            const idxSucursal = findExactOrIncludes(['sucursal'], 3);
+            const idxActualSalon = findExactOrIncludes(['actual salon', 'av/sav salon'], 20);
+            const idxMetaSalon = findExactOrIncludes(['meta salon'], 21);
+            const idxCumpl = findExactOrIncludes(['cumpl.', 'cumpl', 'cumplimiento'], 22);
+            const idxVisitas = findExactOrIncludes(['visitas', 'n visitas', '# visitas'], XLSX.utils.decode_col('AK'));
+            const idxCursesTrx = findExactOrIncludes(['curses', 'curse', 'trx', 'transacciones'], XLSX.utils.decode_col('AL'));
+            const idxTasa = findExactOrIncludes(['% tasa', 'tasa %', 'tasa'], XLSX.utils.decode_col('AM'));
 
             const startIdx = GoogleSheetConfig.startRowAvSav - 1;
             const items = [];
+            const seenBranches = new Set();
 
             for (let r = startIdx; r < matrix.length; r++) {
                 const row = matrix[r];
@@ -1710,6 +1682,13 @@
                 if (upperSuc === 'SUCURSAL') continue;
 
                 const isZonaOrTotal = ZONA_AND_TOTAL_SET.has(upperSuc) || upperSuc.startsWith('TOTAL');
+
+                // Evitar duplicados accidentales si la hoja repite bloques de sucursales
+                if (!isZonaOrTotal) {
+                    if (seenBranches.has(upperSuc)) continue;
+                    seenBranches.add(upperSuc);
+                }
+
                 const zona = isZonaOrTotal
                     ? (upperSuc.startsWith('TOTAL') ? 'TOTAL' : upperSuc)
                     : resolveZonaForSucursal(upperSuc, '');
@@ -1717,10 +1696,15 @@
                 const actualSalon = parseNumberFlexible(row[idxActualSalon]);
                 const metaSalon = parseNumberFlexible(row[idxMetaSalon]);
                 const cumpl = parsePctCell(row[idxCumpl]);
-                const visitas = parseNumberFlexible(row[idxVisitas]); // Columna AK
-                const tasa = parsePctCell(row[idxTasa]);
-                const trx = parseNumberFlexible(row[idxCursesTrx]); // Columna AL
-                const curses = trx; // Columna AL
+                const visitas = parseNumberFlexible(row[idxVisitas]);
+                const curses = parseNumberFlexible(row[idxCursesTrx]);
+                const trx = curses;
+
+                let tasa = parsePctCell(row[idxTasa]);
+                // Si la columna de tasa viene con valores absurdos por desfase de columna pero tenemos visitas y curses, calcularlo si es consistente
+                if (tasa > 100 && visitas > 0 && curses <= visitas) {
+                    tasa = (curses / visitas) * 100;
+                }
 
                 items.push({
                     sucursal: upperSuc,
@@ -1811,7 +1795,7 @@
         }
 
         /* =========================================================================
-           PARSER 3: HOJA "Vendedores Salón" (PESTAÑA SUPERVISOR/VENDEDOR)
+           PARSER 3: HOJA "Vendedores Salón"
            ========================================================================= */
         function rowMatchesHeaders(rowCells) {
             const tokens = ['nombre', 'zona', 'sucursal', 'supervisor', 'total ofertas tr', 'ofertas tr', 'activadas tr', '# avances', '$ avances'];
@@ -2138,7 +2122,9 @@
                 const cumpl = e.metaSalon > 0
                     ? (e.actualSalon / e.metaSalon) * 100
                     : (e.count > 0 ? e.cumplSum / e.count : 0);
-                const tasa = e.count > 0 ? (e.tasaSum / e.count) : 0;
+                const tasa = e.visitas > 0 && e.curses > 0
+                    ? (e.tasaSum > 0 ? e.tasaSum / e.count : (e.curses / e.visitas) * 100)
+                    : (e.count > 0 ? e.tasaSum / e.count : 0);
                 return { ...e, cumpl, tasa };
             });
         }
@@ -2155,7 +2141,7 @@
                 const cumpl = explicit && explicit.cumpl > 0
                     ? explicit.cumpl
                     : (metaSalon > 0 ? (actualSalon / metaSalon) * 100 : (fromBranches.length ? fromBranches.reduce((s, b) => s + b.cumpl, 0) / fromBranches.length : 0));
-                const tasa = explicit && explicit.tasa > 0
+                const tasa = explicit && explicit.tasa > 0 && explicit.tasa <= 100
                     ? explicit.tasa
                     : (fromBranches.length ? fromBranches.reduce((s, b) => s + b.tasa, 0) / fromBranches.length : 0);
 
@@ -2172,7 +2158,7 @@
             const totalCumpl = explicitTotal && explicitTotal.cumpl > 0
                 ? explicitTotal.cumpl
                 : (sumMeta > 0 ? (sumActual / sumMeta) * 100 : 0);
-            const totalTasa = explicitTotal && explicitTotal.tasa > 0
+            const totalTasa = explicitTotal && explicitTotal.tasa > 0 && explicitTotal.tasa <= 100
                 ? explicitTotal.tasa
                 : (zoneRows.length ? zoneRows.reduce((s, z) => s + z.tasa, 0) / zoneRows.length : 0);
 
@@ -2380,7 +2366,6 @@
                 const ofertasTR = explicit ? explicit.ofertasTR : fromBranches.reduce((s, b) => s + b.ofertasTR, 0);
                 const ofAceptadas = explicit ? explicit.ofAceptadas : fromBranches.reduce((s, b) => s + b.ofAceptadas, 0);
 
-                // Formato unificado con Detalle CAPTAS Sucursal: (TR Salón / Meta) * 100
                 const cumpl = meta > 0
                     ? (trSalon / meta) * 100
                     : (fromBranches.length ? fromBranches.reduce((s, b) => s + b.cumpl, 0) / fromBranches.length : 0);
@@ -3109,7 +3094,6 @@
                 }
             });
 
-            // Eventos Pestaña 1: AV/SAV
             document.getElementById('av-filter-zona').addEventListener('change', (e) => {
                 AppState.avZonaFilter = e.target.value;
                 renderAvSavTab();
@@ -3120,7 +3104,6 @@
                 renderAvSavTab();
             });
 
-            // Eventos Pestaña 2: Captación
             document.getElementById('cap-filter-zona').addEventListener('change', (e) => {
                 AppState.capZonaFilter = e.target.value;
                 renderCaptacionTab();
@@ -3131,7 +3114,6 @@
                 renderCaptacionTab();
             });
 
-            // Eventos Pestaña 3: Supervisor/Vendedor
             document.getElementById('filter-zona').addEventListener('change', (e) => {
                 AppState.filters.zona = e.target.value;
                 populateFilters();
@@ -3240,7 +3222,6 @@
                 renderDetalleAVITable();
             });
 
-            // Exportación PNG
             document.getElementById('btn-export-full-png').addEventListener('click', () => {
                 if (AppState.activeTab === 'av-sav') exportSectionAsPNG('tab-panel-av-sav', 'AV_SAV_Sucursal_Zona');
                 else if (AppState.activeTab === 'captacion') exportSectionAsPNG('tab-panel-captacion', 'Captacion_Sucursal_Zona');
