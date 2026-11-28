@@ -263,12 +263,12 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-3.5">
                         <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
                             <span class="text-xs font-medium text-blue-100">AV/SAV Salón</span>
-                            <span id="av-hdr-actual-salon" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">$ 0</span>
+                            <span id="av-hdr-actual-salon" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">$0,00</span>
                         </div>
 
                         <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
                             <span class="text-xs font-medium text-blue-100">Meta Salón</span>
-                            <span id="av-hdr-meta-salon" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">$ 0</span>
+                            <span id="av-hdr-meta-salon" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">$0,00</span>
                         </div>
 
                         <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
@@ -324,7 +324,7 @@
                         <h2 id="av-kpi1-nombre" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white mt-1.5 leading-snug uppercase break-words">-</h2>
                         <p id="av-kpi1-zona" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mt-1">Zona: -</p>
                     </div>
-                    <p id="av-kpi1-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Actual Salón: $ 0 | Cumpl: 0.0%</p>
+                    <p id="av-kpi1-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Actual Salón: $0,00 | Cumpl: 0.0%</p>
                 </article>
 
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-blue-600 shadow-sm flex flex-col justify-between min-w-0">
@@ -335,7 +335,7 @@
                         <h2 id="av-kpi2-nombre" class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white mt-1.5 leading-snug uppercase break-words">-</h2>
                         <p id="av-kpi2-zona" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mt-1">Zona: -</p>
                     </div>
-                    <p id="av-kpi2-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Cumpl: 0.0% | Actual: $ 0</p>
+                    <p id="av-kpi2-detail" class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 tabular-nums">Cumpl: 0.0% | Actual: $0,00</p>
                 </article>
 
                 <article class="bg-white dark:bg-slate-900 rounded-lg p-3.5 border-2 border-slate-300 dark:border-slate-700 border-t-4 border-t-amber-500 shadow-sm flex flex-col justify-between min-w-0">
@@ -1161,6 +1161,15 @@
             }).format(Math.round(num))}`;
         }
 
+        // Formato moneda con 2 decimales y coma decimal (ej: $00,00 / $31,00 / $1.250,50) para AV/SAV Salón, Actual Salón y Meta Salón
+        function formatCLPDecimal(value) {
+            const num = Number(value) || 0;
+            return `$${new Intl.NumberFormat('es-CL', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(num)}`;
+        }
+
         function formatInt(value) {
             const num = Number(value) || 0;
             return new Intl.NumberFormat('es-CL', { maximumFractionDigits: 0 }).format(num);
@@ -1222,15 +1231,15 @@
             if (val === null || val === undefined || val === '') return 0;
             if (typeof val === 'number') {
                 if (!Number.isFinite(val)) return 0;
-                // En hojas de cálculo, un decimal entre 0 y 1 (excluyendo 0 y 1 exactos si es entero, o 0.008 -> 0.8%) representa porcentaje
-                if (val !== 0 && Math.abs(val) < 1) return val * 100;
+                // Si viene en escala decimal (ej. 0.273 => 27.3% o 1.2 => 120%), escalar a porcentaje
+                if (val !== 0 && Math.abs(val) < 5) return val * 100;
                 return val;
             }
             const rawStr = String(val).trim();
             if (!rawStr) return 0;
             const hasPercent = rawStr.includes('%');
             const parsed = parseNumberFlexible(rawStr);
-            if (!hasPercent && parsed !== 0 && Math.abs(parsed) < 1) {
+            if (!hasPercent && parsed !== 0 && Math.abs(parsed) < 5) {
                 return parsed * 100;
             }
             return Number.isFinite(parsed) ? parsed : 0;
@@ -1435,7 +1444,6 @@
             const id = GoogleSheetConfig.spreadsheetId;
             const cacheBuster = Date.now();
 
-            // 1. Intentar descargar el XLSX completo (conserva fórmulas evaluadas, formatos y columnas exactas)
             try {
                 const urlXlsx = `https://docs.google.com/spreadsheets/d/${id}/export?format=xlsx&t=${cacheBuster}&r=${Math.random().toString(36).slice(2)}`;
                 const resp = await fetch(urlXlsx, { method: 'GET', cache: 'no-store' });
@@ -1451,7 +1459,6 @@
                 }
             } catch (_) {}
 
-            // 2. Respaldo GViz por hoja ("Av Sav", "Tarjetas", "Vendedores Salón")
             const wb = XLSX.utils.book_new();
             const sheetSpecs = [
                 { key: 'avSav', name: GoogleSheetConfig.sheetNames.avSav },
@@ -1683,7 +1690,6 @@
 
                 const isZonaOrTotal = ZONA_AND_TOTAL_SET.has(upperSuc) || upperSuc.startsWith('TOTAL');
 
-                // Evitar duplicados accidentales si la hoja repite bloques de sucursales
                 if (!isZonaOrTotal) {
                     if (seenBranches.has(upperSuc)) continue;
                     seenBranches.add(upperSuc);
@@ -1701,7 +1707,6 @@
                 const trx = curses;
 
                 let tasa = parsePctCell(row[idxTasa]);
-                // Si la columna de tasa viene con valores absurdos por desfase de columna pero tenemos visitas y curses, calcularlo si es consistente
                 if (tasa > 100 && visitas > 0 && curses <= visitas) {
                     tasa = (curses / visitas) * 100;
                 }
@@ -2187,8 +2192,8 @@
                 ? filteredBranches.reduce((s, b) => s + b.tasa, 0) / filteredBranches.length
                 : 0;
 
-            document.getElementById('av-hdr-actual-salon').textContent = formatCLP(sumActual);
-            document.getElementById('av-hdr-meta-salon').textContent = formatCLP(sumMeta);
+            document.getElementById('av-hdr-actual-salon').textContent = formatCLPDecimal(sumActual);
+            document.getElementById('av-hdr-meta-salon').textContent = formatCLPDecimal(sumMeta);
             document.getElementById('av-hdr-cumpl').textContent = formatPct(hdrCumpl);
             document.getElementById('av-hdr-trx').textContent = formatInt(sumTrx);
             document.getElementById('av-hdr-visitas').textContent = formatInt(sumVisitas);
@@ -2204,12 +2209,12 @@
                 const k1 = [...filteredBranches].sort((a, b) => b.actualSalon - a.actualSalon)[0];
                 document.getElementById('av-kpi1-nombre').textContent = k1.sucursal;
                 document.getElementById('av-kpi1-zona').textContent = `Zona: ${k1.zona}`;
-                document.getElementById('av-kpi1-detail').textContent = `Venta: ${formatCLP(k1.actualSalon)} | Cumpl: ${formatPct(k1.cumpl)}`;
+                document.getElementById('av-kpi1-detail').textContent = `Venta: ${formatCLPDecimal(k1.actualSalon)} | Cumpl: ${formatPct(k1.cumpl)}`;
 
                 const k2 = [...filteredBranches].sort((a, b) => b.cumpl - a.cumpl)[0];
                 document.getElementById('av-kpi2-nombre').textContent = k2.sucursal;
                 document.getElementById('av-kpi2-zona').textContent = `Zona: ${k2.zona}`;
-                document.getElementById('av-kpi2-detail').textContent = `Cumpl: ${formatPct(k2.cumpl)} | Venta: ${formatCLP(k2.actualSalon)}`;
+                document.getElementById('av-kpi2-detail').textContent = `Cumpl: ${formatPct(k2.cumpl)} | Venta: ${formatCLPDecimal(k2.actualSalon)}`;
 
                 const k3 = [...filteredBranches].sort((a, b) => b.visitas - a.visitas)[0];
                 document.getElementById('av-kpi3-nombre').textContent = k3.sucursal;
@@ -2226,8 +2231,8 @@
             document.getElementById('av-zonas-tbody').innerHTML = zoneData.rows.map(z => `
                 <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
                     <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${z.label}</td>
-                    <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatCLP(z.actualSalon)}</td>
-                    <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatCLP(z.metaSalon)}</td>
+                    <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatCLPDecimal(z.actualSalon)}</td>
+                    <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatCLPDecimal(z.metaSalon)}</td>
                     <td class="py-3 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatPct(z.cumpl)}</td>
                     <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-200 tabular-nums">${formatInt(z.visitas)}</td>
                     <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatInt(z.curses)}</td>
@@ -2238,8 +2243,8 @@
             document.getElementById('av-zonas-tfoot').innerHTML = `
                 <tr>
                     <td class="py-3.5 px-3 text-center uppercase">${zoneData.total.label}</td>
-                    <td class="py-3.5 px-3 text-center tabular-nums">${formatCLP(zoneData.total.actualSalon)}</td>
-                    <td class="py-3.5 px-3 text-center tabular-nums">${formatCLP(zoneData.total.metaSalon)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatCLPDecimal(zoneData.total.actualSalon)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatCLPDecimal(zoneData.total.metaSalon)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(zoneData.total.cumpl)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(zoneData.total.visitas)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(zoneData.total.curses)}</td>
@@ -2258,8 +2263,8 @@
                 document.getElementById('av-suc-tbody').innerHTML = sucList.map(b => `
                     <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
                         <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${b.sucursal}</td>
-                        <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatCLP(b.actualSalon)}</td>
-                        <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatCLP(b.metaSalon)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatCLPDecimal(b.actualSalon)}</td>
+                        <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatCLPDecimal(b.metaSalon)}</td>
                         <td class="py-3 px-3 text-center font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">${formatPct(b.cumpl)}</td>
                         <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-200 tabular-nums">${formatInt(b.visitas)}</td>
                         <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatInt(b.curses)}</td>
@@ -2277,8 +2282,8 @@
                 document.getElementById('av-suc-tfoot').innerHTML = `
                     <tr>
                         <td class="py-3.5 px-3 text-center uppercase">TOTAL (${sucList.length})</td>
-                        <td class="py-3.5 px-3 text-center tabular-nums">${formatCLP(sActual)}</td>
-                        <td class="py-3.5 px-3 text-center tabular-nums">${formatCLP(sMeta)}</td>
+                        <td class="py-3.5 px-3 text-center tabular-nums">${formatCLPDecimal(sActual)}</td>
+                        <td class="py-3.5 px-3 text-center tabular-nums">${formatCLPDecimal(sMeta)}</td>
                         <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(sCumpl)}</td>
                         <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(sVisitas)}</td>
                         <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(sCurses)}</td>
@@ -2297,7 +2302,7 @@
                             <span class="font-bold text-slate-900 dark:text-white">${idx + 1}. ${b.sucursal}</span>
                             <span class="block text-[11px] text-slate-500 dark:text-slate-400">Zona: ${b.zona}</span>
                         </div>
-                        <span class="font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums whitespace-nowrap">${formatCLP(b.actualSalon)}</span>
+                        <span class="font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums whitespace-nowrap">${formatCLPDecimal(b.actualSalon)}</span>
                     </div>
                 `).join('')
                 : `<div class="py-5 text-center text-xs text-slate-400">Sin datos disponibles</div>`;
