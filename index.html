@@ -778,14 +778,14 @@
                             <span id="header-aceptacion-detail" class="hidden">Aceptadas / Ofertas TR</span>
                         </div>
 
-                        <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">Ofertas AV/SAV</span>
-                            <span id="header-ofertas-avsav" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">0</span>
+			<div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
+                            <span class="text-xs font-medium text-blue-100">% Efectividad TR</span>
+                            <span id="header-efectividad-pct" class="text-base sm:text-lg xl:text-xl font-extrabold text-sky-300 mt-0.5 tabular-nums">0.0%</span>
                         </div>
 
                         <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
-                            <span class="text-xs font-medium text-blue-100">% Efectividad</span>
-                            <span id="header-efectividad-pct" class="text-base sm:text-lg xl:text-xl font-extrabold text-sky-300 mt-0.5 tabular-nums">0.0%</span>
+                            <span class="text-xs font-medium text-blue-100">Ofertas AV/SAV</span>
+                            <span id="header-ofertas-avsav" class="text-base sm:text-lg xl:text-xl font-extrabold text-white mt-0.5 tabular-nums">0</span>
                         </div>
 
                         <div class="bg-[#163661] border border-white/15 rounded-lg py-3 px-3 text-center flex flex-col items-center justify-center min-w-0">
@@ -944,26 +944,29 @@
                                     <th data-sup-sort="ofertasTR" class="sup-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
                                         Ofertas TR <span class="sort-indicator">↓</span>
                                     </th>
-                                    <th data-sup-sort="activadasTR" class="sup-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
-                                        Activadas TR <span class="sort-indicator text-blue-200">↕</span>
+                                    <th data-sup-sort="aceptadasTR" class="sup-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
+                                        Of Aceptadas TR <span class="sort-indicator text-blue-200">↕</span>
                                     </th>
                                     <th data-sup-sort="aceptacionPct" class="sup-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
-                                        Aceptación % <span class="sort-indicator text-blue-200">↕</span>
+                                        Aceptacion % <span class="sort-indicator text-blue-200">↕</span>
                                     </th>
-                                    <th data-sup-sort="aceptadasTR" class="sup-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
-                                        Of. Aceptadas TR <span class="sort-indicator text-blue-200">↕</span>
+                                    <th data-sup-sort="activadasTR" class="sup-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
+                                        Activadas TR <span class="sort-indicator text-blue-200">↕</span>
                                     </th>
                                     <th data-sup-sort="efectividadTRPct" class="sup-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
                                         % Efectividad TR <span class="sort-indicator text-blue-200">↕</span>
                                     </th>
-                                    <th data-sup-sort="clientesDisponible" class="sup-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
-                                        # Clientes con Disponible <span class="sort-indicator text-blue-200">↕</span>
-                                    </th>
                                     <th data-sup-sort="ventaTotal" class="sup-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
                                         AV+SAV $ <span class="sort-indicator text-blue-200">↕</span>
                                     </th>
+                                    <th data-sup-sort="clientesDisponible" class="sup-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
+                                        # Clientes con Disponible <span class="sort-indicator text-blue-200">↕</span>
+                                    </th>
                                     <th data-sup-sort="cantidadTotal" class="sup-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
                                         # AV+SAV <span class="sort-indicator text-blue-200">↕</span>
+                                    </th>
+                                    <th data-sup-sort="tasaPct" class="sup-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
+                                        %Tasa <span class="sort-indicator text-blue-200">↕</span>
                                     </th>
                                 </tr>
                             </thead>
@@ -1008,26 +1011,29 @@
                                     <th data-avi-sort="ofertasTR" class="avi-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
                                         Ofertas TR <span class="sort-indicator">↓</span>
                                     </th>
-                                    <th data-avi-sort="activadasTR" class="avi-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
-                                        Activadas TR <span class="sort-indicator text-blue-200">↕</span>
+                                    <th data-avi-sort="aceptadasTR" class="avi-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
+                                        Of Aceptadas TR <span class="sort-indicator text-blue-200">↕</span>
                                     </th>
                                     <th data-avi-sort="aceptacionPct" class="avi-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
-                                        Aceptación % <span class="sort-indicator text-blue-200">↕</span>
+                                        Aceptacion % <span class="sort-indicator text-blue-200">↕</span>
                                     </th>
-                                    <th data-avi-sort="aceptadasTR" class="avi-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
-                                        Of. Aceptadas TR <span class="sort-indicator text-blue-200">↕</span>
+                                    <th data-avi-sort="activadasTR" class="avi-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
+                                        Activadas TR <span class="sort-indicator text-blue-200">↕</span>
                                     </th>
                                     <th data-avi-sort="efectividadTRPct" class="avi-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
                                         % Efectividad TR <span class="sort-indicator text-blue-200">↕</span>
                                     </th>
-                                    <th data-avi-sort="clientesDisponible" class="avi-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
-                                        # Clientes con Disponible <span class="sort-indicator text-blue-200">↕</span>
-                                    </th>
                                     <th data-avi-sort="ventaTotal" class="avi-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
                                         AV+SAV $ <span class="sort-indicator text-blue-200">↕</span>
                                     </th>
+                                    <th data-avi-sort="clientesDisponible" class="avi-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
+                                        # Clientes con Disponible <span class="sort-indicator text-blue-200">↕</span>
+                                    </th>
                                     <th data-avi-sort="cantidadTotal" class="avi-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
                                         # AV+SAV <span class="sort-indicator text-blue-200">↕</span>
+                                    </th>
+                                    <th data-avi-sort="tasaPct" class="avi-sortable py-2.5 px-3 text-center cursor-pointer hover:bg-[#133863]">
+                                        %Tasa <span class="sort-indicator text-blue-200">↕</span>
                                     </th>
                                 </tr>
                             </thead>
@@ -2021,7 +2027,8 @@
                 const ventaTotal = montoAvances + montoSAV;
                 const cantidadTotal = numSAV + numAvances;
                 const computedRowAceptPct = ofertasTR > 0 ? (aceptadasTR > 0 ? (aceptadasTR / ofertasTR) * 100 : rowAceptPct) : 0;
-                const computedRowEfectTRPct = ofertasTR > 0 ? (activadasTR > 0 ? (activadasTR / ofertasTR) * 100 : rowEfectTRPct) : 0;
+                const computedRowEfectTRPct = ofertasTR > 0 ? (activadasTR > 0 ? (activadasTR / aceptadasTR) * 100 : rowEfectTRPct) : 0;
+                const computedRowTasaPct = clientesDisponible > 0 ? (cantidadTotal / clientesDisponible) * 100 : 0;
 
                 parsedRecords.push({
                     nombre: displayNombre,
@@ -2041,7 +2048,8 @@
                     efectividadTRPct: computedRowEfectTRPct,
                     clientesDisponible,
                     ventaTotal,
-                    cantidadTotal
+                    cantidadTotal,
+                    tasaPct: computedRowTasaPct
                 });
             }
 
@@ -2262,12 +2270,11 @@
             const sumMeta = filteredBranches.reduce((s, b) => s + b.metaSalon, 0);
             const sumTrx = filteredBranches.reduce((s, b) => s + b.trx, 0);
             const sumVisitas = filteredBranches.reduce((s, b) => s + b.visitas, 0);
+            const sumCurses = filteredBranches.reduce((s, b) => s + b.curses, 0);
             const hdrCumpl = sumMeta > 0
                 ? (sumActual / sumMeta) * 100
                 : (filteredBranches.length ? filteredBranches.reduce((s, b) => s + b.cumpl, 0) / filteredBranches.length : 0);
-            const hdrTasa = filteredBranches.length
-                ? filteredBranches.reduce((s, b) => s + b.tasa, 0) / filteredBranches.length
-                : 0;
+            const hdrTasa = sumVisitas > 0 ? (sumCurses / sumVisitas) * 100 : 0;
 
             document.getElementById('av-hdr-actual-salon').textContent = formatCLPDecimal(sumActual);
             document.getElementById('av-hdr-meta-salon').textContent = formatCLPDecimal(sumMeta);
@@ -2354,7 +2361,7 @@
                 const sVisitas = sucList.reduce((s, b) => s + b.visitas, 0);
                 const sCurses = sucList.reduce((s, b) => s + b.curses, 0);
                 const sCumpl = sMeta > 0 ? (sActual / sMeta) * 100 : (sucList.reduce((s, b) => s + b.cumpl, 0) / sucList.length);
-                const sTasa = sucList.reduce((s, b) => s + b.tasa, 0) / sucList.length;
+                const sTasa = sVisitas > 0 ? (sCurses / sVisitas) * 100 : 0;
 
                 document.getElementById('av-suc-tfoot').innerHTML = `
                     <tr>
@@ -2768,10 +2775,11 @@
                 aceptadasTR: item.aceptadasTR,
                 activadasTR: item.activadasTR,
                 aceptacionPct: item.ofertasTR > 0 ? (item.aceptadasTR / item.ofertasTR) * 100 : 0,
-                efectividadTRPct: item.ofertasTR > 0 ? (item.activadasTR / item.ofertasTR) * 100 : 0,
+                efectividadTRPct: item.ofertasTR > 0 ? (item.activadasTR / item.aceptadasTR) * 100 : 0,
                 clientesDisponible: item.clientesDisponible,
                 ventaTotal: item.ventaTotal,
-                cantidadTotal: item.cantidadTotal
+                cantidadTotal: item.cantidadTotal,
+                tasaPct: item.clientesDisponible > 0 ? (item.cantidadTotal / item.clientesDisponible) * 100 : 0
             }));
         }
 
@@ -2799,10 +2807,11 @@
                 aceptadasTR: item.aceptadasTR,
                 activadasTR: item.activadasTR,
                 aceptacionPct: item.ofertasTR > 0 ? (item.aceptadasTR / item.ofertasTR) * 100 : 0,
-                efectividadTRPct: item.ofertasTR > 0 ? (item.activadasTR / item.ofertasTR) * 100 : 0,
+                efectividadTRPct: item.ofertasTR > 0 ? (item.activadasTR / item.aceptadasTR) * 100 : 0,
                 clientesDisponible: item.clientesDisponible,
                 ventaTotal: item.ventaTotal,
-                cantidadTotal: item.cantidadTotal
+                cantidadTotal: item.cantidadTotal,
+                tasaPct: item.clientesDisponible > 0 ? (item.cantidadTotal / item.clientesDisponible) * 100 : 0
             }));
         }
 
@@ -2909,7 +2918,7 @@
             list.sort((a, b) => typeof a[key] === 'string' ? (dir === 'asc' ? a[key].localeCompare(b[key]) : b[key].localeCompare(a[key])) : (dir === 'asc' ? a[key] - b[key] : b[key] - a[key]));
 
             if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">No hay supervisores que coincidan.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-400">No hay supervisores que coincidan.</td></tr>`;
                 tfoot.innerHTML = '';
                 return;
             }
@@ -2918,28 +2927,34 @@
                 <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
                     <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${s.supervisor}</td>
                     <td class="py-3 px-3 text-center font-extrabold text-blue-700 dark:text-blue-400 tabular-nums">${formatInt(s.ofertasTR)}</td>
-                    <td class="py-3 px-3 text-center font-bold tabular-nums">${formatInt(s.activadasTR)}</td>
-                    <td class="py-3 px-3 text-center font-bold tabular-nums">${formatPct(s.aceptacionPct)}</td>
                     <td class="py-3 px-3 text-center font-bold tabular-nums">${formatInt(s.aceptadasTR)}</td>
+                    <td class="py-3 px-3 text-center font-bold tabular-nums">${formatPct(s.aceptacionPct)}</td>
+                    <td class="py-3 px-3 text-center font-bold tabular-nums">${formatInt(s.activadasTR)}</td>
                     <td class="py-3 px-3 text-center font-semibold tabular-nums">${formatPct(s.efectividadTRPct)}</td>
-                    <td class="py-3 px-3 text-center font-bold tabular-nums">${formatInt(s.clientesDisponible)}</td>
                     <td class="py-3 px-3 text-center font-bold tabular-nums">${formatCLP(s.ventaTotal)}</td>
+                    <td class="py-3 px-3 text-center font-bold tabular-nums">${formatInt(s.clientesDisponible)}</td>
                     <td class="py-3 px-3 text-center font-semibold tabular-nums">${formatInt(s.cantidadTotal)}</td>
+                    <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatPct(s.tasaPct)}</td>
                 </tr>
             `).join('');
 
             const branchRate = resolveBranchTotalRates(AppState.filters.zona, AppState.filters.sucursal, AppState.records);
+            const totalClientesDisp = list.reduce((s, v) => s + v.clientesDisponible, 0);
+            const totalAvSav = list.reduce((s, v) => s + v.cantidadTotal, 0);
+            const totalTasaPct = totalClientesDisp > 0 ? (totalAvSav / totalClientesDisp) * 100 : 0;
+
             tfoot.innerHTML = `
                 <tr>
                     <td class="py-3.5 px-3 text-center uppercase">TOTAL (${list.length})</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(list.reduce((s, v) => s + v.ofertasTR, 0))}</td>
-                    <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(list.reduce((s, v) => s + v.activadasTR, 0))}</td>
-                    <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(branchRate.aceptPct)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(list.reduce((s, v) => s + v.aceptadasTR, 0))}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(branchRate.aceptPct)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(list.reduce((s, v) => s + v.activadasTR, 0))}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(branchRate.efectividadTRPct)}</td>
-                    <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(list.reduce((s, v) => s + v.clientesDisponible, 0))}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatCLP(list.reduce((s, v) => s + v.ventaTotal, 0))}</td>
-                    <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(list.reduce((s, v) => s + v.cantidadTotal, 0))}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(totalClientesDisp)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(totalAvSav)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(totalTasaPct)}</td>
                 </tr>
             `;
         }
@@ -2954,7 +2969,7 @@
 
             const total = list.length;
             if (total === 0) {
-                tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-slate-400">No hay asesores que coincidan.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="11" class="py-10 text-center text-slate-400">No hay asesores que coincidan.</td></tr>`;
                 tfoot.innerHTML = '';
                 document.getElementById('avi-pagination-info').textContent = 'Mostrando 0 asesores';
                 document.getElementById('avi-pagination-controls').innerHTML = '';
@@ -2975,29 +2990,35 @@
                     <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${v.nombre}</td>
                     <td class="py-3 px-3 text-center font-medium text-slate-600 dark:text-slate-300 text-[11px]">${v.supervisorText}</td>
                     <td class="py-3 px-3 text-center font-extrabold text-blue-700 dark:text-blue-400 tabular-nums">${formatInt(v.ofertasTR)}</td>
-                    <td class="py-3 px-3 text-center font-bold tabular-nums">${formatInt(v.activadasTR)}</td>
-                    <td class="py-3 px-3 text-center font-bold tabular-nums">${formatPct(v.aceptacionPct)}</td>
                     <td class="py-3 px-3 text-center font-bold tabular-nums">${formatInt(v.aceptadasTR)}</td>
+                    <td class="py-3 px-3 text-center font-bold tabular-nums">${formatPct(v.aceptacionPct)}</td>
+                    <td class="py-3 px-3 text-center font-bold tabular-nums">${formatInt(v.activadasTR)}</td>
                     <td class="py-3 px-3 text-center font-semibold tabular-nums">${formatPct(v.efectividadTRPct)}</td>
-                    <td class="py-3 px-3 text-center font-bold tabular-nums">${formatInt(v.clientesDisponible)}</td>
                     <td class="py-3 px-3 text-center font-bold tabular-nums">${formatCLP(v.ventaTotal)}</td>
+                    <td class="py-3 px-3 text-center font-bold tabular-nums">${formatInt(v.clientesDisponible)}</td>
                     <td class="py-3 px-3 text-center font-semibold tabular-nums">${formatInt(v.cantidadTotal)}</td>
+                    <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatPct(v.tasaPct)}</td>
                 </tr>
             `).join('');
 
             const branchRate = resolveBranchTotalRates(AppState.filters.zona, AppState.filters.sucursal, AppState.filteredRecords);
+            const totalClientesDisp = list.reduce((s, v) => s + v.clientesDisponible, 0);
+            const totalAvSav = list.reduce((s, v) => s + v.cantidadTotal, 0);
+            const totalTasaPct = totalClientesDisp > 0 ? (totalAvSav / totalClientesDisp) * 100 : 0;
+
             tfoot.innerHTML = `
                 <tr>
                     <td class="py-3.5 px-3 text-center uppercase">TOTAL (${total})</td>
                     <td class="py-3.5 px-3 text-center text-slate-400">-</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(list.reduce((s, v) => s + v.ofertasTR, 0))}</td>
-                    <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(list.reduce((s, v) => s + v.activadasTR, 0))}</td>
-                    <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(branchRate.aceptPct)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(list.reduce((s, v) => s + v.aceptadasTR, 0))}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(branchRate.aceptPct)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(list.reduce((s, v) => s + v.activadasTR, 0))}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(branchRate.efectividadTRPct)}</td>
-                    <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(list.reduce((s, v) => s + v.clientesDisponible, 0))}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatCLP(list.reduce((s, v) => s + v.ventaTotal, 0))}</td>
-                    <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(list.reduce((s, v) => s + v.cantidadTotal, 0))}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(totalClientesDisp)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(totalAvSav)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(totalTasaPct)}</td>
                 </tr>
             `;
 
