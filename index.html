@@ -54,6 +54,18 @@
         .tabular-nums {
             font-variant-numeric: tabular-nums;
         }
+        .selectable-row {
+            cursor: pointer;
+            transition: background-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .row-selected {
+            background-color: #dbeafe !important;
+            box-shadow: inset 4px 0 0 #0b2545;
+        }
+        .dark .row-selected {
+            background-color: rgba(30, 58, 138, 0.55) !important;
+            box-shadow: inset 4px 0 0 #60a5fa;
+        }
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -239,7 +251,7 @@
                     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
                         <div class="space-y-1 min-w-0">
                             <p class="text-[11px] font-bold uppercase tracking-widest text-blue-200/90">
-                                DASHBOARD CAPTACION, AV/SAV • HOJA AV SAV (FILA 14+)
+                                DASHBOARD CAPTACION, AV/SAV
                             </p>
                             <h1 id="av-header-title" class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-tight">
                                 AV/SAV Sucursal/Zona
@@ -390,7 +402,7 @@
                             Detalle AV/SAV Zonas
                         </h2>
                         <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                            No afectada por filtros • Ordenada por Cumpl.
+                            Ordenada por Cumpl.
                         </span>
                     </div>
                     <button id="btn-export-av-zonas-png" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[#0b2545] hover:bg-[#133863] text-white transition self-start sm:self-auto">
@@ -403,7 +415,7 @@
                         <table class="dash-table w-full border-collapse">
                             <thead>
                                 <tr class="bg-[#0b2545] text-white text-xs font-semibold">
-                                    <th class="py-2.5 px-3 text-center">Sucursal / Zona</th>
+                                    <th class="py-2.5 px-3 text-center">Zonas</th>
                                     <th class="py-2.5 px-3 text-center">Actual Salón</th>
                                     <th class="py-2.5 px-3 text-center">Meta Salón</th>
                                     <th class="py-2.5 px-3 text-center">Cumpl.</th>
@@ -477,7 +489,7 @@
                     <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
                         <div class="space-y-1 min-w-0">
                             <p class="text-[11px] font-bold uppercase tracking-widest text-blue-200/90">
-                                DASHBOARD CAPTACION, AV/SAV • HOJA TARJETAS (FILA 15+)
+                                DASHBOARD CAPTACION, AV/SAV
                             </p>
                             <h1 id="cap-header-title" class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white leading-tight">
                                 Tarjetas Sucursal/Zona
@@ -628,7 +640,7 @@
                             Detalle CAPTAS Zonas
                         </h2>
                         <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                            No afectada por filtros • Ordenada por Cumpl.
+                            Ordenada por Cumpl.
                         </span>
                     </div>
                     <button id="btn-export-cap-zonas-png" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-semibold bg-[#0b2545] hover:bg-[#133863] text-white transition self-start sm:self-auto">
@@ -641,7 +653,7 @@
                         <table class="dash-table w-full border-collapse">
                             <thead>
                                 <tr class="bg-[#0b2545] text-white text-xs font-semibold">
-                                    <th class="py-2.5 px-3 text-center">Sucursal / Zona</th>
+                                    <th class="py-2.5 px-3 text-center">Zonas</th>
                                     <th class="py-2.5 px-3 text-center">TR Salón</th>
                                     <th class="py-2.5 px-3 text-center">Meta</th>
                                     <th class="py-2.5 px-3 text-center">Cumpl.</th>
@@ -1052,14 +1064,14 @@
             <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                 <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border-2 border-slate-300 dark:border-slate-700 shadow-sm">
                     <h2 class="text-xs sm:text-sm font-bold text-[#0b2545] dark:text-white mb-2">
-                        Top 5: Mayor Ofertas TR y Baja Aceptación
+                        Top 5: Mayor Ofertas TR
                     </h2>
                     <div id="top5-low-accept-tbody" class="divide-y divide-slate-200 dark:divide-slate-700"></div>
                 </div>
 
                 <div class="bg-white dark:bg-slate-900 rounded-lg p-4 border-2 border-slate-300 dark:border-slate-700 shadow-sm">
                     <h2 class="text-xs sm:text-sm font-bold text-[#0b2545] dark:text-white mb-2">
-                        Top 5: Mayor Activadas TR y Bajas Ofertas TR
+                        Top 5: Mayor Activadas TR
                     </h2>
                     <div id="top5-high-activadas-tbody" class="divide-y divide-slate-200 dark:divide-slate-700"></div>
                 </div>
@@ -1185,11 +1197,18 @@
 
             avSavRows: [],
             avZonaFilter: 'ALL',
+            avSelectedZonaRow: null,
+            avSelectedSucRow: null,
             avCorteLabel: '',
 
             captacionRows: [],
             capZonaFilter: 'ALL',
+            capSelectedZonaRow: null,
+            capSelectedSucRow: null,
             capCorteLabel: '',
+
+            selectedSupRow: null,
+            selectedAviRow: null,
 
             records: [],
             sucursalTotals: new Map(),
@@ -2312,8 +2331,10 @@
             }
 
             const zoneData = buildAvSavZonasTableData(AppState.avSavRows, allBranches);
-            document.getElementById('av-zonas-tbody').innerHTML = zoneData.rows.map(z => `
-                <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
+            document.getElementById('av-zonas-tbody').innerHTML = zoneData.rows.map(z => {
+                const isSelected = AppState.avSelectedZonaRow === z.label;
+                return `
+                <tr data-av-zona="${z.label}" class="av-zona-row selectable-row ${isSelected ? 'row-selected' : 'hover:bg-blue-50/40 dark:hover:bg-slate-800/70'}">
                     <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${z.label}</td>
                     <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatCLPDecimal(z.actualSalon)}</td>
                     <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatCLPDecimal(z.metaSalon)}</td>
@@ -2321,8 +2342,8 @@
                     <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-200 tabular-nums">${formatInt(z.visitas)}</td>
                     <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatInt(z.curses)}</td>
                     <td class="py-3 px-3 text-center font-bold text-blue-700 dark:text-blue-400 tabular-nums">${formatPct(z.tasa)}</td>
-                </tr>
-            `).join('');
+                </tr>`;
+            }).join('');
 
             document.getElementById('av-zonas-tfoot').innerHTML = `
                 <tr>
@@ -2344,8 +2365,10 @@
                 document.getElementById('av-suc-tbody').innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">No hay sucursales para los filtros seleccionados.</td></tr>`;
                 document.getElementById('av-suc-tfoot').innerHTML = '';
             } else {
-                document.getElementById('av-suc-tbody').innerHTML = sucList.map(b => `
-                    <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
+                document.getElementById('av-suc-tbody').innerHTML = sucList.map(b => {
+                    const isSelected = AppState.avSelectedSucRow === b.sucursal;
+                    return `
+                    <tr data-av-suc="${b.sucursal.replace(/"/g, '&quot;')}" class="av-suc-row selectable-row ${isSelected ? 'row-selected' : 'hover:bg-blue-50/40 dark:hover:bg-slate-800/70'}">
                         <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${b.sucursal}</td>
                         <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatCLPDecimal(b.actualSalon)}</td>
                         <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatCLPDecimal(b.metaSalon)}</td>
@@ -2353,8 +2376,8 @@
                         <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-200 tabular-nums">${formatInt(b.visitas)}</td>
                         <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatInt(b.curses)}</td>
                         <td class="py-3 px-3 text-center font-bold text-blue-700 dark:text-blue-400 tabular-nums">${formatPct(b.tasa)}</td>
-                    </tr>
-                `).join('');
+                    </tr>`;
+                }).join('');
 
                 const sActual = sucList.reduce((s, b) => s + b.actualSalon, 0);
                 const sMeta = sucList.reduce((s, b) => s + b.metaSalon, 0);
@@ -2544,8 +2567,10 @@
             }
 
             const zoneData = buildCaptacionZonasTableData(AppState.captacionRows, allBranches);
-            document.getElementById('cap-zonas-tbody').innerHTML = zoneData.rows.map(z => `
-                <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
+            document.getElementById('cap-zonas-tbody').innerHTML = zoneData.rows.map(z => {
+                const isSelected = AppState.capSelectedZonaRow === z.label;
+                return `
+                <tr data-cap-zona="${z.label}" class="cap-zona-row selectable-row ${isSelected ? 'row-selected' : 'hover:bg-blue-50/40 dark:hover:bg-slate-800/70'}">
                     <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${z.label}</td>
                     <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(z.trSalon)}</td>
                     <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatInt(z.meta)}</td>
@@ -2554,8 +2579,8 @@
                     <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatInt(z.ofAceptadas)}</td>
                     <td class="py-3 px-3 text-center font-bold text-blue-700 dark:text-blue-400 tabular-nums">${formatPct(z.aceptacionPct)}</td>
                     <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatPct(z.efectividadPct)}</td>
-                </tr>
-            `).join('');
+                </tr>`;
+            }).join('');
 
             document.getElementById('cap-zonas-tfoot').innerHTML = `
                 <tr>
@@ -2578,8 +2603,10 @@
                 document.getElementById('cap-suc-tbody').innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No hay sucursales para los filtros seleccionados.</td></tr>`;
                 document.getElementById('cap-suc-tfoot').innerHTML = '';
             } else {
-                document.getElementById('cap-suc-tbody').innerHTML = sucList.map(b => `
-                    <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
+                document.getElementById('cap-suc-tbody').innerHTML = sucList.map(b => {
+                    const isSelected = AppState.capSelectedSucRow === b.sucursal;
+                    return `
+                    <tr data-cap-suc="${b.sucursal.replace(/"/g, '&quot;')}" class="cap-suc-row selectable-row ${isSelected ? 'row-selected' : 'hover:bg-blue-50/40 dark:hover:bg-slate-800/70'}">
                         <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${b.sucursal}</td>
                         <td class="py-3 px-3 text-center font-bold text-slate-800 dark:text-slate-100 tabular-nums">${formatInt(b.trSalon)}</td>
                         <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatInt(b.meta)}</td>
@@ -2588,8 +2615,8 @@
                         <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatInt(b.ofAceptadas)}</td>
                         <td class="py-3 px-3 text-center font-bold text-blue-700 dark:text-blue-400 tabular-nums">${formatPct(b.aceptacionPct)}</td>
                         <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatPct(b.efectividadPct)}</td>
-                    </tr>
-                `).join('');
+                    </tr>`;
+                }).join('');
 
                 const sTr = sucList.reduce((s, b) => s + b.trSalon, 0);
                 const sMeta = sucList.reduce((s, b) => s + b.meta, 0);
@@ -2838,6 +2865,8 @@
 
         function resetAllFilters() {
             AppState.filters = { zona: 'ALL', sucursal: 'ALL', supervisores: [], fecha: 'ALL', aviSearch: '', supSearch: '' };
+            AppState.selectedSupRow = null;
+            AppState.selectedAviRow = null;
             ['avi-search-input', 'sup-table-search-input', 'supervisor-dropdown-search'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.value = '';
@@ -2923,8 +2952,10 @@
                 return;
             }
 
-            tbody.innerHTML = list.map(s => `
-                <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
+            tbody.innerHTML = list.map(s => {
+                const isSelected = AppState.selectedSupRow === s.supervisor;
+                return `
+                <tr data-sup-name="${s.supervisor.replace(/"/g, '&quot;')}" class="sup-summary-row selectable-row ${isSelected ? 'row-selected' : 'hover:bg-blue-50/40 dark:hover:bg-slate-800/70'}">
                     <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${s.supervisor}</td>
                     <td class="py-3 px-3 text-center font-extrabold text-blue-700 dark:text-blue-400 tabular-nums">${formatInt(s.ofertasTR)}</td>
                     <td class="py-3 px-3 text-center font-bold tabular-nums">${formatInt(s.aceptadasTR)}</td>
@@ -2935,8 +2966,8 @@
                     <td class="py-3 px-3 text-center font-bold tabular-nums">${formatInt(s.clientesDisponible)}</td>
                     <td class="py-3 px-3 text-center font-semibold tabular-nums">${formatInt(s.cantidadTotal)}</td>
                     <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatPct(s.tasaPct)}</td>
-                </tr>
-            `).join('');
+                </tr>`;
+            }).join('');
 
             const branchRate = resolveBranchTotalRates(AppState.filters.zona, AppState.filters.sucursal, AppState.records);
             const totalClientesDisp = list.reduce((s, v) => s + v.clientesDisponible, 0);
@@ -2985,8 +3016,10 @@
             const endIdx = Math.min(startIdx + perPage, total);
             const slice = list.slice(startIdx, endIdx);
 
-            tbody.innerHTML = slice.map(v => `
-                <tr class="hover:bg-blue-50/40 dark:hover:bg-slate-800/70 transition-colors">
+            tbody.innerHTML = slice.map(v => {
+                const isSelected = AppState.selectedAviRow === v.nombre;
+                return `
+                <tr data-avi-name="${v.nombre.replace(/"/g, '&quot;')}" class="avi-detail-row selectable-row ${isSelected ? 'row-selected' : 'hover:bg-blue-50/40 dark:hover:bg-slate-800/70'}">
                     <td class="py-3 px-3 text-center font-bold text-slate-900 dark:text-white">${v.nombre}</td>
                     <td class="py-3 px-3 text-center font-medium text-slate-600 dark:text-slate-300 text-[11px]">${v.supervisorText}</td>
                     <td class="py-3 px-3 text-center font-extrabold text-blue-700 dark:text-blue-400 tabular-nums">${formatInt(v.ofertasTR)}</td>
@@ -2998,8 +3031,8 @@
                     <td class="py-3 px-3 text-center font-bold tabular-nums">${formatInt(v.clientesDisponible)}</td>
                     <td class="py-3 px-3 text-center font-semibold tabular-nums">${formatInt(v.cantidadTotal)}</td>
                     <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatPct(v.tasaPct)}</td>
-                </tr>
-            `).join('');
+                </tr>`;
+            }).join('');
 
             const branchRate = resolveBranchTotalRates(AppState.filters.zona, AppState.filters.sucursal, AppState.filteredRecords);
             const totalClientesDisp = list.reduce((s, v) => s + v.clientesDisponible, 0);
@@ -3191,21 +3224,79 @@
 
             document.getElementById('av-filter-zona').addEventListener('change', (e) => {
                 AppState.avZonaFilter = e.target.value;
+                AppState.avSelectedZonaRow = e.target.value === 'ALL' ? null : e.target.value;
+                AppState.avSelectedSucRow = null;
                 renderAvSavTab();
             });
             document.getElementById('av-btn-clear-filter').addEventListener('click', () => {
                 AppState.avZonaFilter = 'ALL';
+                AppState.avSelectedZonaRow = null;
+                AppState.avSelectedSucRow = null;
                 document.getElementById('av-filter-zona').value = 'ALL';
+                renderAvSavTab();
+            });
+
+            document.getElementById('av-zonas-tbody').addEventListener('click', (e) => {
+                const row = e.target.closest('.av-zona-row');
+                if (!row) return;
+                const zona = row.getAttribute('data-av-zona');
+                if (AppState.avSelectedZonaRow === zona) {
+                    AppState.avSelectedZonaRow = null;
+                    AppState.avZonaFilter = 'ALL';
+                    document.getElementById('av-filter-zona').value = 'ALL';
+                } else {
+                    AppState.avSelectedZonaRow = zona;
+                    AppState.avZonaFilter = zona;
+                    document.getElementById('av-filter-zona').value = zona;
+                }
+                AppState.avSelectedSucRow = null;
+                renderAvSavTab();
+            });
+
+            document.getElementById('av-suc-tbody').addEventListener('click', (e) => {
+                const row = e.target.closest('.av-suc-row');
+                if (!row) return;
+                const suc = row.getAttribute('data-av-suc');
+                AppState.avSelectedSucRow = (AppState.avSelectedSucRow === suc) ? null : suc;
                 renderAvSavTab();
             });
 
             document.getElementById('cap-filter-zona').addEventListener('change', (e) => {
                 AppState.capZonaFilter = e.target.value;
+                AppState.capSelectedZonaRow = e.target.value === 'ALL' ? null : e.target.value;
+                AppState.capSelectedSucRow = null;
                 renderCaptacionTab();
             });
             document.getElementById('cap-btn-clear-filter').addEventListener('click', () => {
                 AppState.capZonaFilter = 'ALL';
+                AppState.capSelectedZonaRow = null;
+                AppState.capSelectedSucRow = null;
                 document.getElementById('cap-filter-zona').value = 'ALL';
+                renderCaptacionTab();
+            });
+
+            document.getElementById('cap-zonas-tbody').addEventListener('click', (e) => {
+                const row = e.target.closest('.cap-zona-row');
+                if (!row) return;
+                const zona = row.getAttribute('data-cap-zona');
+                if (AppState.capSelectedZonaRow === zona) {
+                    AppState.capSelectedZonaRow = null;
+                    AppState.capZonaFilter = 'ALL';
+                    document.getElementById('cap-filter-zona').value = 'ALL';
+                } else {
+                    AppState.capSelectedZonaRow = zona;
+                    AppState.capZonaFilter = zona;
+                    document.getElementById('cap-filter-zona').value = zona;
+                }
+                AppState.capSelectedSucRow = null;
+                renderCaptacionTab();
+            });
+
+            document.getElementById('cap-suc-tbody').addEventListener('click', (e) => {
+                const row = e.target.closest('.cap-suc-row');
+                if (!row) return;
+                const suc = row.getAttribute('data-cap-suc');
+                AppState.capSelectedSucRow = (AppState.capSelectedSucRow === suc) ? null : suc;
                 renderCaptacionTab();
             });
 
@@ -3242,6 +3333,7 @@
                 if (!e.target.classList.contains('sup-option-checkbox')) return;
                 const checkedVals = Array.from(document.querySelectorAll('#supervisor-options-list .sup-option-checkbox:checked')).map(cb => cb.value);
                 AppState.filters.supervisores = checkedVals;
+                AppState.selectedSupRow = checkedVals.length === 1 ? checkedVals[0] : null;
                 const byZona = AppState.records.filter(r => AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona);
                 const bySuc = byZona.filter(r => AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal);
                 updateSupervisorDropdownLabel(sortSupervisorList([...new Set(bySuc.map(r => r.supervisor))]));
@@ -3253,6 +3345,7 @@
                 const bySuc = byZona.filter(r => AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal);
                 const available = sortSupervisorList([...new Set(bySuc.map(r => r.supervisor))]);
                 AppState.filters.supervisores = [...available];
+                AppState.selectedSupRow = available.length === 1 ? available[0] : null;
                 renderSupervisorOptions(available);
                 updateSupervisorDropdownLabel(available);
                 refreshDashboard();
@@ -3263,6 +3356,7 @@
                 const bySuc = byZona.filter(r => AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal);
                 const available = sortSupervisorList([...new Set(bySuc.map(r => r.supervisor))]);
                 AppState.filters.supervisores = [];
+                AppState.selectedSupRow = null;
                 renderSupervisorOptions(available);
                 updateSupervisorDropdownLabel(available);
                 refreshDashboard();
@@ -3278,6 +3372,35 @@
             document.getElementById('sup-table-search-input').addEventListener('input', (e) => {
                 AppState.filters.supSearch = e.target.value;
                 renderSupervisorTable();
+            });
+
+            document.getElementById('sup-table-tbody').addEventListener('click', (e) => {
+                const row = e.target.closest('.sup-summary-row');
+                if (!row) return;
+                const supName = row.getAttribute('data-sup-name');
+                const byZona = AppState.records.filter(r => AppState.filters.zona === 'ALL' || r.zona === AppState.filters.zona);
+                const bySuc = byZona.filter(r => AppState.filters.sucursal === 'ALL' || r.sucursal === AppState.filters.sucursal);
+                const available = sortSupervisorList([...new Set(bySuc.map(r => r.supervisor))]);
+
+                if (AppState.selectedSupRow === supName) {
+                    AppState.selectedSupRow = null;
+                    AppState.filters.supervisores = [];
+                } else {
+                    AppState.selectedSupRow = supName;
+                    AppState.filters.supervisores = [supName];
+                }
+                AppState.selectedAviRow = null;
+                renderSupervisorOptions(available);
+                updateSupervisorDropdownLabel(available);
+                refreshDashboard();
+            });
+
+            document.getElementById('avi-table-tbody').addEventListener('click', (e) => {
+                const row = e.target.closest('.avi-detail-row');
+                if (!row) return;
+                const aviName = row.getAttribute('data-avi-name');
+                AppState.selectedAviRow = (AppState.selectedAviRow === aviName) ? null : aviName;
+                renderDetalleAVITable();
             });
 
             document.querySelectorAll('.sup-sortable').forEach(th => {
