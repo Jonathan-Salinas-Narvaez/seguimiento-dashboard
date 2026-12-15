@@ -661,6 +661,7 @@
                                     <th class="py-2.5 px-3 text-center">Of. Aceptadas</th>
                                     <th class="py-2.5 px-3 text-center">% Aceptación</th>
                                     <th class="py-2.5 px-3 text-center">% Efectividad</th>
+                                    <th class="py-2.5 px-3 text-center">% Digitación</th>
                                 </tr>
                             </thead>
                             <tbody id="cap-zonas-tbody" class="text-xs"></tbody>
@@ -693,6 +694,7 @@
                                     <th class="py-2.5 px-3 text-center">Of. Aceptadas</th>
                                     <th class="py-2.5 px-3 text-center">% Aceptación</th>
                                     <th class="py-2.5 px-3 text-center">% Efectividad</th>
+                                    <th class="py-2.5 px-3 text-center">% Digitación</th>
                                 </tr>
                             </thead>
                             <tbody id="cap-suc-tbody" class="text-xs"></tbody>
@@ -1859,6 +1861,7 @@
             const idxOfAceptadas = findByHeader(['of. aceptadas', 'of aceptadas', 'aceptadas'], 8);
             const idxAceptacion = findByHeader(['% aceptacion', 'aceptacion %', 'aceptacion'], 9);
             const idxEfectividad = findByHeader(['% efectividad', 'efectividad %', 'efectividad'], 10);
+            const idxDigitacion = findByHeader(['% digitacion', 'digitacion %', 'digitacion'], 11);
 
             const startIdx = GoogleSheetConfig.startRowTarjetas - 1;
             const items = [];
@@ -1888,7 +1891,8 @@
                     ofertasTR: parseNumberFlexible(row[idxOfertasTr]),
                     ofAceptadas: parseNumberFlexible(row[idxOfAceptadas]),
                     aceptacionPct: parsePctCell(row[idxAceptacion]),
-                    efectividadPct: parsePctCell(row[idxEfectividad])
+                    efectividadPct: parsePctCell(row[idxEfectividad]),
+                    digitacionPct: parsePctCell(row[idxDigitacion])
                 });
             }
 
@@ -2446,6 +2450,7 @@
                         cumplSum: 0,
                         aceptSum: 0,
                         efectSum: 0,
+                        digitSum: 0,
                         count: 0
                     });
                 }
@@ -2457,6 +2462,7 @@
                 e.cumplSum += r.cumpl;
                 e.aceptSum += r.aceptacionPct;
                 e.efectSum += r.efectividadPct;
+                e.digitSum += r.digitacionPct;
                 e.count += 1;
             }
 
@@ -2464,7 +2470,8 @@
                 const cumpl = e.meta > 0 ? (e.trSalon / e.meta) * 100 : (e.count ? e.cumplSum / e.count : 0);
                 const aceptacionPct = e.ofertasTR > 0 ? (e.ofAceptadas / e.ofertasTR) * 100 : (e.count ? e.aceptSum / e.count : 0);
                 const efectividadPct = e.count ? e.efectSum / e.count : 0;
-                return { ...e, cumpl, aceptacionPct, efectividadPct };
+                const digitacionPct = e.count ? e.digitSum / e.count : 0;
+                return { ...e, cumpl, aceptacionPct, efectividadPct, digitacionPct };
             });
         }
 
@@ -2488,8 +2495,11 @@
                 const efectividadPct = explicit && explicit.efectividadPct > 0
                     ? explicit.efectividadPct
                     : (fromBranches.length ? fromBranches.reduce((s, b) => s + b.efectividadPct, 0) / fromBranches.length : 0);
+                const digitacionPct = explicit && explicit.digitacionPct > 0
+                    ? explicit.digitacionPct
+                    : (fromBranches.length ? fromBranches.reduce((s, b) => s + b.digitacionPct, 0) / fromBranches.length : 0);
 
-                return { label: z, trSalon, meta, cumpl, ofertasTR, ofAceptadas, aceptacionPct, efectividadPct };
+                return { label: z, trSalon, meta, cumpl, ofertasTR, ofAceptadas, aceptacionPct, efectividadPct, digitacionPct };
             });
 
             zoneRows.sort((a, b) => b.cumpl - a.cumpl);
@@ -2505,10 +2515,11 @@
                 : (zoneRows.length ? zoneRows.reduce((s, z) => s + z.cumpl, 0) / zoneRows.length : 0);
             const totalAcept = explicitTotal && explicitTotal.aceptacionPct > 0 ? explicitTotal.aceptacionPct : (sumOfertas > 0 ? (sumAceptadas / sumOfertas) * 100 : 0);
             const totalEfect = explicitTotal && explicitTotal.efectividadPct > 0 ? explicitTotal.efectividadPct : (zoneRows.length ? zoneRows.reduce((s, z) => s + z.efectividadPct, 0) / zoneRows.length : 0);
+            const totalDigit = explicitTotal && explicitTotal.digitacionPct > 0 ? explicitTotal.digitacionPct : (zoneRows.length ? zoneRows.reduce((s, z) => s + z.digitacionPct, 0) / zoneRows.length : 0);
 
             return {
                 rows: zoneRows,
-                total: { label: 'TOTAL', trSalon: sumTr, meta: sumMeta, cumpl: totalCumpl, ofertasTR: sumOfertas, ofAceptadas: sumAceptadas, aceptacionPct: totalAcept, efectividadPct: totalEfect }
+                total: { label: 'TOTAL', trSalon: sumTr, meta: sumMeta, cumpl: totalCumpl, ofertasTR: sumOfertas, ofAceptadas: sumAceptadas, aceptacionPct: totalAcept, efectividadPct: totalEfect, digitacionPct: totalDigit }
             };
         }
 
@@ -2579,6 +2590,7 @@
                     <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatInt(z.ofAceptadas)}</td>
                     <td class="py-3 px-3 text-center font-bold text-blue-700 dark:text-blue-400 tabular-nums">${formatPct(z.aceptacionPct)}</td>
                     <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatPct(z.efectividadPct)}</td>
+                    <td class="py-3 px-3 text-center font-bold text-purple-700 dark:text-purple-400 tabular-nums">${formatPct(z.digitacionPct)}</td>
                 </tr>`;
             }).join('');
 
@@ -2592,6 +2604,7 @@
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(zoneData.total.ofAceptadas)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(zoneData.total.aceptacionPct)}</td>
                     <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(zoneData.total.efectividadPct)}</td>
+                    <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(zoneData.total.digitacionPct)}</td>
                 </tr>
             `;
 
@@ -2600,7 +2613,7 @@
                 .sort((a, b) => b.cumpl - a.cumpl);
 
             if (sucList.length === 0) {
-                document.getElementById('cap-suc-tbody').innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No hay sucursales para los filtros seleccionados.</td></tr>`;
+                document.getElementById('cap-suc-tbody').innerHTML = `<tr><td colspan="9" class="py-8 text-center text-slate-400">No hay sucursales para los filtros seleccionados.</td></tr>`;
                 document.getElementById('cap-suc-tfoot').innerHTML = '';
             } else {
                 document.getElementById('cap-suc-tbody').innerHTML = sucList.map(b => {
@@ -2615,6 +2628,7 @@
                         <td class="py-3 px-3 text-center font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${formatInt(b.ofAceptadas)}</td>
                         <td class="py-3 px-3 text-center font-bold text-blue-700 dark:text-blue-400 tabular-nums">${formatPct(b.aceptacionPct)}</td>
                         <td class="py-3 px-3 text-center font-bold text-indigo-700 dark:text-indigo-400 tabular-nums">${formatPct(b.efectividadPct)}</td>
+                        <td class="py-3 px-3 text-center font-bold text-purple-700 dark:text-purple-400 tabular-nums">${formatPct(b.digitacionPct)}</td>
                     </tr>`;
                 }).join('');
 
@@ -2625,6 +2639,7 @@
                 const sCumpl = sMeta > 0 ? (sTr / sMeta) * 100 : (sucList.reduce((s, b) => s + b.cumpl, 0) / sucList.length);
                 const sAcept = sOfertas > 0 ? (sAceptadas / sOfertas) * 100 : (sucList.reduce((s, b) => s + b.aceptacionPct, 0) / sucList.length);
                 const sEfect = sucList.reduce((s, b) => s + b.efectividadPct, 0) / sucList.length;
+                const sDigit = sucList.reduce((s, b) => s + b.digitacionPct, 0) / sucList.length;
 
                 document.getElementById('cap-suc-tfoot').innerHTML = `
                     <tr>
@@ -2636,6 +2651,7 @@
                         <td class="py-3.5 px-3 text-center tabular-nums">${formatInt(sAceptadas)}</td>
                         <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(sAcept)}</td>
                         <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(sEfect)}</td>
+                        <td class="py-3.5 px-3 text-center tabular-nums">${formatPct(sDigit)}</td>
                     </tr>
                 `;
             }
